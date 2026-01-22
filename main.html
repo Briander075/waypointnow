@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waypoint | Architecting the Care Economy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- BRAND GUIDE CORE SETTINGS --- */
+        :root {
+            /* Waypoint Brand Colors */
+            --waypoint-navy: #0B2555;   /* Primary Background/Headings */
+            --waypoint-cyan: #47C4F1;   /* Accent/CTA/Highlights */
+            --waypoint-teal: #59E0D0;   /* Secondary Accent/Gradients */
+            --waypoint-ice:  #D6EEEC;   /* Light Accent Text */
+            --waypoint-slate:#3B4A6B;   /* Body Text */
+            --waypoint-mist: #F4F7FB;   /* UI Backgrounds */
+            --white: #ffffff;
+            
+            /* Typography - Inter Only */
+            --font-main: 'Inter', sans-serif;
+            
+            /* Dimensions */
+            --max-width: 1280px;
+            --radius-btn: 12px;
+            --radius-card: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--waypoint-slate);
+            background-color: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-main);
+            color: var(--waypoint-navy);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        a { text-decoration: none; transition: all 0.2s ease; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; }
+
+        /* --- UTILITIES --- */
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            background-color: rgba(71, 196, 241, 0.1);
+            color: var(--waypoint-navy);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+        .badge-dark {
+            background-color: rgba(71, 196, 241, 0.15);
+            color: var(--waypoint-cyan);
+            border: 1px solid rgba(71, 196, 241, 0.2);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: var(--radius-btn);
+            cursor: pointer;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary {
+            background-color: var(--waypoint-cyan);
+            color: var(--waypoint-navy);
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #3BB0DB;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(71, 196, 241, 0.4);
+        }
+        .btn-light {
+            background-color: var(--white);
+            color: var(--waypoint-navy);
+        }
+        .btn-light:hover {
+            background-color: var(--waypoint-cyan);
+            color: var(--waypoint-navy);
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            height: 90px;
+            display: flex;
+            align-items: center;
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            color: var(--waypoint-slate);
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .nav-links a:hover { color: var(--waypoint-navy); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            background-color: var(--waypoint-navy);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 100% 0%, rgba(71, 196, 241, 0.15) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 40px);
+            pointer-events: none;
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-text h1 {
+            color: var(--white);
+            font-size: 64px;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+        .hero-text p {
+            color: var(--waypoint-ice);
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 580px;
+            font-weight: 300;
+        }
+        .hero-btns { display: flex; gap: 16px; margin-bottom: 60px; }
+        .trust-strip span {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--waypoint-teal);
+            display: block;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .partner-logos { display: flex; gap: 32px; opacity: 0.8; filter: brightness(0) invert(1); }
+        .partner-logos i { font-size: 24px; }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--waypoint-navy);
+            position: relative;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--waypoint-mist);
+        }
+        .stat-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .stat-val { font-size: 32px; font-weight: 800; color: var(--waypoint-navy); }
+        .stat-label { font-size: 14px; color: var(--waypoint-slate); }
+        .stat-change { font-size: 14px; font-weight: 700; color: var(--waypoint-cyan); }
+
+        /* --- FEATURES --- */
+        .features { background-color: var(--white); }
+        .tabs-header { text-align: center; max-width: 800px; margin: 0 auto 60px; }
+        .tabs-header h2 { font-size: 42px; margin-bottom: 16px; }
+        .tabs-header p { font-size: 18px; color: var(--waypoint-slate); }
+        
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .feature-card {
+            padding: 40px;
+            background: var(--waypoint-mist);
+            border-radius: var(--radius-card);
+            transition: 0.3s;
+            border: 1px solid transparent;
+            height: 100%;
+        }
+        .feature-card:hover {
+            background: var(--white);
+            box-shadow: 0 20px 40px rgba(11, 37, 85, 0.08);
+            border-color: var(--waypoint-cyan);
+            transform: translateY(-5px);
+        }
+        .icon-wrapper {
+            width: 56px; height: 56px;
+            background: var(--waypoint-navy);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--waypoint-cyan);
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+        .metric-list li {
+            display: flex; justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--waypoint-mist);
+        }
+        .metric-list li:last-child { border-bottom: none; }
+
+        /* --- STACK SECTION --- */
+        .stack-section { background-color: var(--waypoint-mist); position: relative; }
+        .stack-diagram {
+            display: grid; grid-template-columns: 280px 1fr 280px;
+            gap: 30px; align-items: center; margin-top: 60px;
+        }
+        .stack-col { display: flex; flex-direction: column; gap: 24px; }
+        .stack-box {
+            background: var(--white);
+            border: 1px solid rgba(11, 37, 85, 0.05);
+            padding: 24px; border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: 0.2s;
+        }
+        .stack-box:hover { border-color: var(--waypoint-cyan); }
+        .stack-box h4 { color: var(--waypoint-navy); font-size: 18px; margin-bottom: 8px; }
+        .stack-center {
+            height: 400px;
+            display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        .core-circle {
+            width: 220px; height: 220px;
+            background: var(--waypoint-navy);
+            border: 4px solid var(--waypoint-cyan);
+            border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 2;
+            box-shadow: 0 0 60px rgba(71, 196, 241, 0.3);
+        }
+        .connector-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--waypoint-cyan), transparent);
+            width: 100%; position: absolute;
+        }
+
+        /* --- FINANCIALS --- */
+        .financials { background: var(--white); }
+        .comparison-wrapper {
+            background: var(--waypoint-mist);
+            border-radius: var(--radius-card);
+            padding: 60px;
+            border: 1px solid rgba(11, 37, 85, 0.05);
+        }
+        .comparison-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            border-radius: 12px; overflow: hidden;
+            border: 1px solid #e2e8f0; background: var(--white);
+        }
+        .comp-col { padding: 40px; }
+        .comp-col.legacy { background: #f8fafc; border-right: 1px solid #e2e8f0; }
+        .comp-col.waypoint { background: var(--white); position: relative; }
+        .comp-col.waypoint::before {
+            content: "Recommended";
+            position: absolute; top: 20px; right: 20px;
+            background: var(--waypoint-cyan); color: var(--waypoint-navy);
+            font-size: 10px; padding: 4px 8px;
+            border-radius: 4px; font-weight: 800; text-transform: uppercase;
+        }
+        .metric-val { font-weight: 700; color: var(--waypoint-navy); }
+        .val-bad { color: #ef4444; }
+        .val-good { color: var(--waypoint-teal); }
+
+        /* --- CTA --- */
+        .cta-section { padding: 100px 0; background: var(--white); }
+        .cta-box {
+            background: linear-gradient(135deg, var(--waypoint-navy) 0%, #1a3c7a 100%);
+            border-radius: 24px; padding: 80px 40px;
+            color: white; text-align: center; position: relative; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .cta-watermark {
+            position: absolute;
+            right: -20px;
+            bottom: -40px;
+            opacity: 0.05;
+            transform: rotate(-10deg);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--waypoint-navy);
+            color: var(--waypoint-ice);
+            padding: 80px 0 40px;
+        }
+        .footer-top {
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px; margin-bottom: 60px;
+        }
+        .footer h5 { margin-bottom: 24px; font-size: 16px; color: var(--white); }
+        .footer ul li { margin-bottom: 12px; }
+        .footer a { color: var(--waypoint-ice); opacity: 0.7; font-size: 14px; }
+        .footer a:hover { opacity: 1; color: var(--waypoint-cyan); }
+
+        /* --- SVG CLASSES --- */
+        .logo-main { height: 32px; width: auto; }
+        .icon-pin { width: 40px; height: 40px; display: block; }
+        .icon-w-mark { width: 100%; height: auto; display: block; }
+        
+        /* RESPONSIVE */
+        @media (max-width: 968px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-text p { margin: 0 auto 40px; }
+            .hero-btns { justify-content: center; }
+            .stack-diagram { grid-template-columns: 1fr; gap: 40px; }
+            .stack-col { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+            .feature-grid, .comparison-grid, .footer-top { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="#">
+                <!-- FULL LOGO: PIN MARK + WORDMARK -->
+                <svg class="logo-main" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="35" y="28" font-family="'Inter', sans-serif" font-weight="800" font-size="24" fill="#0B2555" letter-spacing="-1">Waypoint</text>
+                    <!-- Pin Mark Icon -->
+                    <circle cx="15" cy="15" r="5" fill="#47C4F1"/>
+                    <path d="M15 20L15 32" stroke="#0B2555" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </a>
+            <div class="nav-links">
+                <a href="#systems">Health Systems</a>
+                <a href="#employers">Employers</a>
+                <a href="#platform">Platform</a>
+                <a href="#investors">Investors</a>
+            </div>
+            <div style="display: flex; gap: 16px;">
+                <a href="#contact" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px;">Partner Access</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="badge badge-dark">Strategic Infrastructure</div>
+                <h1>Architecting the <br>Care Economy</h1>
+                <p>Waypoint empowers health systems to bypass legacy payers and act as the insurer, provider, and navigator. Recover margins and control the journey.</p>
+                <div class="hero-btns">
+                    <a href="#systems" class="btn btn-primary">Health System Solutions</a>
+                    <a href="#employers" class="btn btn-light">Employer Solutions</a>
+                </div>
+                <div class="trust-strip">
+                    <span>Powering The Shift With</span>
+                    <div class="partner-logos">
+                        <i class="fa-solid fa-shapes" title="Fabric"></i>
+                        <i class="fa-solid fa-heart-pulse" title="Cadence"></i>
+                        <i class="fa-solid fa-file-invoice-dollar" title="Cedar"></i>
+                        <i class="fa-solid fa-hospital-user" title="Commure"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-card">
+                <div style="margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <!-- PIN MARK ICON -->
+                        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+                             <circle cx="20" cy="20" r="8" fill="#47C4F1"/>
+                             <path d="M20 28L20 40" stroke="#0B2555" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                        <h4 style="font-size: 18px; color: var(--waypoint-navy); margin:0;">Live Performance</h4>
+                    </div>
+                    <span style="font-size: 12px; color: var(--waypoint-slate);">Q4 2025 Projection</span>
+                </div>
+                
+                <div class="stat-row">
+                    <div>
+                        <div class="stat-label">Net Realization</div>
+                        <div class="stat-val">99.2%</div>
+                    </div>
+                    <div class="stat-change">
+                        <i class="fa-solid fa-arrow-trend-up"></i> +23%
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <div>
+                        <div class="stat-label">Denial Write-offs</div>
+                        <div class="stat-val">0.02%</div>
+                    </div>
+                    <div class="stat-change">
+                        <i class="fa-solid fa-check"></i> Zero Impact
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <div>
+                        <div class="stat-label">Admin Margin Cost</div>
+                        <div class="stat-val">$0</div>
+                    </div>
+                    <div class="stat-change">
+                        <i class="fa-solid fa-arrow-down"></i> -15% YoY
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--waypoint-mist); text-align: center;">
+                    <p style="font-size: 13px; color: var(--waypoint-slate);">
+                        <i class="fa-solid fa-lock" style="color: var(--waypoint-cyan); margin-right: 6px;"></i> 
+                        Data Verified by Ribbon Health Integrity
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKET PROBLEM / SEGMENTS -->
+    <section class="section-padding features" id="systems">
+        <div class="container">
+            <div class="tabs-header">
+                <h2>The Extraction Economy Ends Here</h2>
+                <p>Traditional payers extract 15% of the healthcare dollar while denying claims and confusing patients.</p>
+            </div>
+            
+            <div class="feature-grid">
+                <!-- Card 1: Health Systems -->
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+                    <h3>For Health Systems</h3>
+                    <p style="margin-bottom: 20px; color: var(--waypoint-slate);">Move from price-taker to market maker. By eliminating the payer wedge, systems capture the spread and restore operating margins.</p>
+                    <ul class="metric-list" style="margin-bottom: 0;">
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> Reduce Denial Write-offs to ~0%</small></li>
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> Lower Cost-to-Collect</small></li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Employers -->
+                <div class="feature-card" id="employers">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-building-user"></i>
+                    </div>
+                    <h3>For Employers</h3>
+                    <p style="margin-bottom: 20px; color: var(--waypoint-slate);">Stop renting access to networks. Buy outcomes. Direct contracting reduces PMPM spend while improving employee access.</p>
+                    <ul class="metric-list" style="margin-bottom: 0;">
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> 15% Reduction in Admin Fees</small></li>
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> Radical Price Transparency</small></li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Investors -->
+                <div class="feature-card" id="investors">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>For Investors</h3>
+                    <p style="margin-bottom: 20px; color: var(--waypoint-slate);">The $1.2T shift. Waypoint is the digital infrastructure enabling the massive migration to provider-sponsored plans.</p>
+                    <ul class="metric-list" style="margin-bottom: 0;">
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> Digital Moat via Clinical Data</small></li>
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> High-Switching Cost Infrastructure</small></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY STACK -->
+    <section class="section-padding stack-section" id="platform">
+        <div class="container">
+            <div class="text-center">
+                <span class="badge">The Operating System</span>
+                <h2>Orchestrating the Patient Journey</h2>
+                <p style="max-width: 600px; margin: 20px auto 0; color: var(--waypoint-slate);">We don't build point solutions. We integrate best-in-class technologies into a seamless chassis for care delivery.</p>
+            </div>
+
+            <div class="stack-diagram">
+                <div class="stack-col">
+                    <div class="stack-box">
+                        <i class="fa-solid fa-door-open"></i>
+                        <h4>Access Layer</h4>
+                        <p>Powered by <strong>Fabric</strong>. 99% automated intake and async visits.</p>
+                    </div>
+                    <div class="stack-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h4>Trust Layer</h4>
+                        <p>Powered by <strong>Ribbon</strong>. Network integrity and provider truth.</p>
+                    </div>
+                </div>
+
+                <div class="stack-center">
+                    <div class="connector-line"></div>
+                    <div class="core-circle">
+                        <!-- PIN MARK ICON (LARGE) -->
+                        <svg width="60" height="60" viewBox="0 0 40 40" fill="none" style="margin-bottom: 10px;">
+                             <circle cx="20" cy="20" r="8" fill="#47C4F1"/>
+                             <path d="M20 28L20 40" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                             <path d="M10 10L14 20L20 8L26 20L30 10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span style="color: var(--white); font-weight: 800; letter-spacing: 1px;">WAYPOINT</span>
+                        <span style="color: var(--waypoint-cyan); font-size: 11px; margin-top: 5px; font-weight: 700; letter-spacing: 1px;">CORE ENGINE</span>
+                    </div>
+                </div>
+
+                <div class="stack-col">
+                    <div class="stack-box">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <h4>Finance Layer</h4>
+                        <p>Powered by <strong>Cedar</strong>. Transparent, consolidated billing experience.</p>
+                    </div>
+                    <div class="stack-box">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <h4>Clinical Layer</h4>
+                        <p>Powered by <strong>Cadence</strong>. Remote monitoring and home care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINANCIALS -->
+    <section class="section-padding financials">
+        <div class="container">
+            <div class="comparison-wrapper">
+                <div class="text-center" style="margin-bottom: 40px;">
+                    <h2>The Financial Logic</h2>
+                    <p style="color: var(--waypoint-slate);">Why Health Systems are switching to Waypoint.</p>
+                </div>
+                
+                <div class="comparison-grid">
+                    <div class="comp-col legacy">
+                        <h4 style="margin-bottom: 24px; color: var(--waypoint-slate);">Legacy Payer Model</h4>
+                        <ul class="metric-list">
+                            <li>
+                                <span class="metric-label">Contract Rate Basis</span>
+                                <span class="metric-val">250% Medicare</span>
+                            </li>
+                            <li>
+                                <span class="metric-label">Denial Write-offs</span>
+                                <span class="metric-val val-bad">-14.5%</span>
+                            </li>
+                            <li>
+                                <span class="metric-label">Cost to Collect</span>
+                                <span class="metric-val val-bad">-4.2%</span>
+                            </li>
+                            <li style="border-top: 2px solid #cbd5e1; margin-top: 10px; padding-top: 20px;">
+                                <span class="metric-label" style="color: var(--waypoint-navy); font-weight: 600;">Net Realization</span>
+                                <span class="metric-val">~76% Gross</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comp-col waypoint">
+                        <h4 style="margin-bottom: 24px; color: var(--waypoint-cyan);">Waypoint Model</h4>
+                        <ul class="metric-list">
+                            <li>
+                                <span class="metric-label">Contract Rate Basis</span>
+                                <span class="metric-val">140% Medicare</span>
+                            </li>
+                            <li>
+                                <span class="metric-label">Denial Write-offs</span>
+                                <span class="metric-val val-good">&lt; 0.5%</span>
+                            </li>
+                            <li>
+                                <span class="metric-label">Cost to Collect</span>
+                                <span class="metric-val val-good">&lt; 0.2%</span>
+                            </li>
+                            <li style="border-top: 2px solid var(--waypoint-cyan); margin-top: 10px; padding-top: 20px;">
+                                <span class="metric-label" style="color: var(--waypoint-navy); font-weight: 600;">Net Realization</span>
+                                <span class="metric-val val-good">~99% Gross</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Join the "Client Zero" Pilot</h2>
+                <p style="color: var(--waypoint-ice);">We are selecting 5 innovative health systems to validate the model in 2026. Secure your market exclusivity now.</p>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <a href="mailto:partners@waypoint.com" class="btn btn-light">Schedule Briefing</a>
+                    <a href="#" class="btn btn-primary">Download Whitepaper</a>
+                </div>
+                
+                <!-- "W MARK" WATERMARK -->
+                <div class="cta-watermark" style="width: 400px; height: 400px;">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="50" y="80" font-family="'Inter', sans-serif" font-weight="800" font-size="100" fill="#FFFFFF" text-anchor="middle">W</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                     <!-- FULL LOGO LIGHT -->
+                    <svg class="logo-main" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 20px;">
+                        <text x="35" y="28" font-family="'Inter', sans-serif" font-weight="800" font-size="24" fill="#FFFFFF" letter-spacing="-1">Waypoint</text>
+                        <circle cx="15" cy="15" r="5" fill="#47C4F1"/>
+                        <path d="M15 20L15 32" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <p>The operating system for the direct care economy. Empowering providers, protecting employers.</p>
+                </div>
+                <div>
+                    <h5>Solutions</h5>
+                    <ul>
+                        <li><a href="#">Health Systems</a></li>
+                        <li><a href="#">Employers</a></li>
+                        <li><a href="#">Brokers & TPAs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Contact</h5>
+                    <ul>
+                        <li><a href="#">Mercer Island, WA</a></li>
+                        <li><a href="#">partners@waypoint.com</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; font-size: 13px; color: var(--waypoint-slate); opacity:0.6; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);">
+                &copy; 2026 Waypoint Health. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
