@@ -1,786 +1,770 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.3">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waypoint | Architecting the Care Economy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* --- BRAND GUIDE CORE SETTINGS --- */
+        :root {
+            /* Waypoint Brand Colors */
+            --waypoint-navy: #0B2555;   /* Primary Background/Headings */
+            --waypoint-cyan: #47C4F1;   /* Accent/CTA/Highlights */
+            --waypoint-teal: #59E0D0;   /* Secondary Accent/Gradients */
+            --waypoint-ice:  #D6EEEC;   /* Light Accent Text */
+            --waypoint-slate:#3B4A6B;   /* Body Text */
+            --waypoint-mist: #F4F7FB;   /* UI Backgrounds */
+            --white: #ffffff;
+            
+            /* Typography - Inter Only */
+            --font-main: 'Inter', sans-serif;
+            
+            /* Dimensions */
+            --max-width: 1280px;
+            --radius-btn: 12px;
+            --radius-card: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--waypoint-slate);
+            background-color: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-main);
+            color: var(--waypoint-navy);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        a { text-decoration: none; transition: all 0.2s ease; }
+        ul { list-style: none; }
+        img { display: block; max-width: 100%; }
+
+        /* --- UTILITIES --- */
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            background-color: rgba(71, 196, 241, 0.1);
+            color: var(--waypoint-navy);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+        .badge-dark {
+            background-color: rgba(71, 196, 241, 0.15);
+            color: var(--waypoint-cyan);
+            border: 1px solid rgba(71, 196, 241, 0.2);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: var(--radius-btn);
+            cursor: pointer;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background-color: var(--waypoint-cyan);
+            color: var(--waypoint-navy);
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #3BB0DB;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(71, 196, 241, 0.4);
+        }
+        .btn-light {
+            background-color: var(--white);
+            color: var(--waypoint-navy);
+        }
+        .btn-light:hover {
+            background-color: var(--waypoint-cyan);
+            color: var(--waypoint-navy);
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            height: 90px;
+            transition: height 0.3s ease;
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            color: var(--waypoint-slate);
+            font-weight: 500;
+            font-size: 15px;
+        }
+        .nav-links a:hover { color: var(--waypoint-navy); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            background-color: var(--waypoint-navy);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 100% 0%, rgba(71, 196, 241, 0.15) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 40px);
+            pointer-events: none;
+        }
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-text h1 {
+            color: var(--white);
+            font-size: 64px;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+        .hero-text p {
+            color: var(--waypoint-ice);
+            font-size: 20px;
+            margin-bottom: 40px;
+            max-width: 580px;
+            font-weight: 300;
+        }
+        .hero-btns { display: flex; gap: 16px; margin-bottom: 60px; flex-wrap: wrap; }
+        .trust-strip span {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--waypoint-teal);
+            display: block;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .partner-logos { display: flex; gap: 32px; opacity: 0.8; filter: brightness(0) invert(1); flex-wrap: wrap; }
+        .partner-logos i { font-size: 24px; }
+
+        .hero-card {
+            background: var(--white);
+            border-radius: var(--radius-card);
+            padding: 40px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--waypoint-navy);
+            position: relative;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--waypoint-mist);
+        }
+        .stat-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .stat-val { font-size: 32px; font-weight: 800; color: var(--waypoint-navy); }
+        .stat-label { font-size: 14px; color: var(--waypoint-slate); }
+        .stat-change { font-size: 14px; font-weight: 700; color: var(--waypoint-cyan); }
+
+        /* --- FEATURES --- */
+        .features { background-color: var(--white); }
+        .tabs-header { text-align: center; max-width: 800px; margin: 0 auto 60px; }
+        .tabs-header h2 { font-size: 42px; margin-bottom: 16px; }
+        .tabs-header p { font-size: 18px; color: var(--waypoint-slate); }
+        
+        .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .feature-card {
+            padding: 40px;
+            background: var(--waypoint-mist);
+            border-radius: var(--radius-card);
+            transition: 0.3s;
+            border: 1px solid transparent;
+            height: 100%;
+        }
+        .feature-card:hover {
+            background: var(--white);
+            box-shadow: 0 20px 40px rgba(11, 37, 85, 0.08);
+            border-color: var(--waypoint-cyan);
+            transform: translateY(-5px);
+        }
+        .icon-wrapper {
+            width: 56px; height: 56px;
+            background: var(--waypoint-navy);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--waypoint-cyan);
+            font-size: 24px;
+            margin-bottom: 24px;
+        }
+        .metric-list li {
+            display: flex; justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--waypoint-mist);
+        }
+        .metric-list li:last-child { border-bottom: none; }
+
+        /* --- STACK SECTION --- */
+        .stack-section { background-color: var(--waypoint-mist); position: relative; }
+        .stack-diagram {
+            display: grid; grid-template-columns: 280px 1fr 280px;
+            gap: 30px; align-items: center; margin-top: 60px;
+        }
+        .stack-col { display: flex; flex-direction: column; gap: 24px; }
+        .stack-box {
+            background: var(--white);
+            border: 1px solid rgba(11, 37, 85, 0.05);
+            padding: 24px; border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: 0.2s;
+        }
+        .stack-box:hover { border-color: var(--waypoint-cyan); }
+        .stack-box h4 { color: var(--waypoint-navy); font-size: 18px; margin-bottom: 8px; }
+        .stack-center {
+            height: 400px;
+            display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        .core-circle {
+            width: 220px; height: 220px;
+            background: var(--waypoint-navy);
+            border: 4px solid var(--waypoint-cyan);
+            border-radius: 50%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 2;
+            box-shadow: 0 0 60px rgba(71, 196, 241, 0.3);
+        }
+        .connector-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--waypoint-cyan), transparent);
+            width: 100%; position: absolute;
+        }
+
+        /* --- FINANCIALS --- */
+        .financials { background: var(--white); }
+        .comparison-wrapper {
+            background: var(--waypoint-mist);
+            border-radius: var(--radius-card);
+            padding: 60px;
+            border: 1px solid rgba(11, 37, 85, 0.05);
+        }
+        .comparison-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            border-radius: 12px; overflow: hidden;
+            border: 1px solid #e2e8f0; background: var(--white);
+        }
+        .comp-col { padding: 40px; }
+        .comp-col.legacy { background: #f8fafc; border-right: 1px solid #e2e8f0; }
+        .comp-col.waypoint { background: var(--white); position: relative; }
+        .comp-col.waypoint::before {
+            content: "Recommended";
+            position: absolute; top: 20px; right: 20px;
+            background: var(--waypoint-cyan); color: var(--waypoint-navy);
+            font-size: 10px; padding: 4px 8px;
+            border-radius: 4px; font-weight: 800; text-transform: uppercase;
+        }
+        .metric-val { font-weight: 700; color: var(--waypoint-navy); }
+        .val-bad { color: #ef4444; }
+        .val-good { color: var(--waypoint-teal); }
+
+        /* --- CTA --- */
+        .cta-section { padding: 100px 0; background: var(--white); }
+        .cta-box {
+            background: linear-gradient(135deg, var(--waypoint-navy) 0%, #1a3c7a 100%);
+            border-radius: 24px; padding: 80px 40px;
+            color: white; text-align: center; position: relative; overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .cta-watermark {
+            position: absolute;
+            right: -20px;
+            bottom: -40px;
+            opacity: 0.05;
+            transform: rotate(-10deg);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--waypoint-navy);
+            color: var(--waypoint-ice);
+            padding: 80px 0 40px;
+        }
+        .footer-top {
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px; margin-bottom: 60px;
+        }
+        .footer h5 { margin-bottom: 24px; font-size: 16px; color: var(--white); }
+        .footer ul li { margin-bottom: 12px; }
+        .footer a { color: var(--waypoint-ice); opacity: 0.7; font-size: 14px; }
+        .footer a:hover { opacity: 1; color: var(--waypoint-cyan); }
+
+        /* --- SVG CLASSES --- */
+        .logo-main { height: 32px; width: auto; }
+        .icon-pin { width: 40px; height: 40px; display: block; }
+        .icon-w-mark { width: 100%; height: auto; display: block; }
+        
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        
+        /* Tablet & Small Laptop (1024px and below) */
+        @media (max-width: 1024px) {
+            .hero { padding-top: 140px; }
+            .hero h1 { font-size: 48px; }
+            .hero-content { 
+                grid-template-columns: 1fr; 
+                text-align: center; 
+                gap: 60px; 
+            }
+            .hero-text p { margin: 0 auto 40px; }
+            .hero-btns { justify-content: center; }
+            .trust-strip { margin-top: 40px; }
+            .partner-logos { justify-content: center; }
+            
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stack-diagram {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .stack-col {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .stack-box {
+                flex: 1;
+                min-width: 250px;
+                max-width: 400px;
+            }
+            .stack-center {
+                height: 300px;
+            }
+            .connector-line {
+                width: 2px;
+                height: 100%;
+                background: linear-gradient(180deg, transparent, var(--waypoint-cyan), transparent);
+            }
+            
+            .comparison-wrapper { padding: 40px; }
+        }
+
+        /* Mobile (768px and below) */
+        @media (max-width: 768px) {
+            .navbar { height: auto; padding: 20px 0; }
+            .nav-inner { 
+                flex-direction: column; 
+                gap: 20px; 
+            }
+            .nav-links { 
+                /* For simple non-js mobile menu, we stack links or hide non-critical ones */
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+                display: none; /* Hidden by default on mobile for cleaner look in static file */
+            }
+            
+            .hero { padding-top: 220px; padding-bottom: 80px; }
+            .hero h1 { font-size: 36px; }
+            
+            .feature-grid { grid-template-columns: 1fr; }
+            
+            .comparison-grid { grid-template-columns: 1fr; }
+            .comp-col.legacy { border-right: none; border-bottom: 1px solid #e2e8f0; }
+            
+            .footer-top { 
+                grid-template-columns: 1fr; 
+                gap: 40px; 
+                text-align: center; 
+            }
+            .footer-brand { 
+                align-items: center; 
+                display: flex; 
+                flex-direction: column; 
+            }
+            
+            .cta-box { padding: 40px 20px; }
+            .cta-box h2 { font-size: 32px; }
+            .cta-box .btn { width: 100%; margin-bottom: 10px; }
+            .cta-box div[style*="flex"] { flex-direction: column; gap: 10px; }
+            
+            .stack-col { flex-direction: column; }
+            .stack-box { width: 100%; max-width: none; }
+        }
+    </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Waypoint | Architecting the Care Economy&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- BRAND GUIDE CORE SETTINGS --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>/* Waypoint Brand Colors */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--waypoint-navy: #0B2555; <span class="Apple-converted-space">  </span>/* Primary Background/Headings */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--waypoint-cyan: #47C4F1; <span class="Apple-converted-space">  </span>/* Accent/CTA/Highlights */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--waypoint-teal: #59E0D0; <span class="Apple-converted-space">  </span>/* Secondary Accent/Gradients */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--waypoint-ice:<span class="Apple-converted-space">  </span>#D6EEEC; <span class="Apple-converted-space">  </span>/* Light Accent Text */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--waypoint-slate:#3B4A6B; <span class="Apple-converted-space">  </span>/* Body Text */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--waypoint-mist: #F4F7FB; <span class="Apple-converted-space">  </span>/* UI Backgrounds */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--white: #ffffff;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>/* Typography - Inter Only */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--font-main: 'Inter', sans-serif;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>/* Dimensions */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--max-width: 1280px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--radius-btn: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>--radius-card: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>* { margin: 0; padding: 0; box-sizing: border-box; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>html { scroll-behavior: smooth; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-family: var(--font-main);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-slate);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1.6;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>-webkit-font-smoothing: antialiased;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>h1, h2, h3, h4, h5 {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-family: var(--font-main);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1.1;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 800;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: -0.02em;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>a { text-decoration: none; transition: all 0.2s ease; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>ul { list-style: none; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>img { display: block; max-width: 100%; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- UTILITIES --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.section-padding { padding: 100px 0; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.text-center { text-align: center; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.badge {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: inline-flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 6px 14px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(71, 196, 241, 0.1);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 100px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 13px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 1px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.badge-dark {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: rgba(71, 196, 241, 0.15);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-cyan);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(71, 196, 241, 0.2);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- BUTTONS --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.btn {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: inline-flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 16px 32px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 600;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: var(--radius-btn);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>gap: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.2s, box-shadow 0.2s;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--waypoint-cyan);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.btn-primary:hover {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: #3BB0DB;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-2px);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 12px rgba(71, 196, 241, 0.4);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.btn-light {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.btn-light:hover {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--waypoint-cyan);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- NAVIGATION --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.navbar {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>right: 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(255, 255, 255, 0.95);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(12px);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>z-index: 1000;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid rgba(0,0,0,0.05);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>height: 90px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: height 0.3s ease;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nav-inner {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nav-links { display: flex; gap: 40px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nav-links a {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-slate);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.nav-links a:hover { color: var(--waypoint-navy); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- HERO SECTION --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.hero {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding-top: 180px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding-bottom: 120px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.hero::before {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>content: '';</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background-image:<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>radial-gradient(circle at 100% 0%, rgba(71, 196, 241, 0.15) 0%, transparent 50%),</p>
-<p class="p1"><span class="Apple-converted-space">                </span>repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 40px);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.hero-content {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>grid-template-columns: 1.1fr 0.9fr;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>gap: 80px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>z-index: 2;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.hero-text h1 {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 64px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1.1;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.hero-text p {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-ice);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>max-width: 580px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 300;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.hero-btns { display: flex; gap: 16px; margin-bottom: 60px; flex-wrap: wrap; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.trust-strip span {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>letter-spacing: 1px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-teal);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.partner-logos { display: flex; gap: 32px; opacity: 0.8; filter: brightness(0) invert(1); flex-wrap: wrap; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.partner-logos i { font-size: 24px; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.hero-card {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: var(--radius-card);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255,255,255,0.1);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stat-row {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding-bottom: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid var(--waypoint-mist);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stat-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stat-val { font-size: 32px; font-weight: 800; color: var(--waypoint-navy); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stat-label { font-size: 14px; color: var(--waypoint-slate); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stat-change { font-size: 14px; font-weight: 700; color: var(--waypoint-cyan); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- FEATURES --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.features { background-color: var(--white); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.tabs-header { text-align: center; max-width: 800px; margin: 0 auto 60px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.tabs-header h2 { font-size: 42px; margin-bottom: 16px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.tabs-header p { font-size: 18px; color: var(--waypoint-slate); }</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.feature-card {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--waypoint-mist);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: var(--radius-card);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.3s;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid transparent;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.feature-card:hover {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 20px 40px rgba(11, 37, 85, 0.08);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-color: var(--waypoint-cyan);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-5px);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.icon-wrapper {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 56px; height: 56px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex; align-items: center; justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-cyan);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>margin-bottom: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.metric-list li {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex; justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 16px 0;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 1px solid var(--waypoint-mist);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.metric-list li:last-child { border-bottom: none; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- STACK SECTION --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stack-section { background-color: var(--waypoint-mist); position: relative; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stack-diagram {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: grid; grid-template-columns: 280px 1fr 280px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>gap: 30px; align-items: center; margin-top: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stack-col { display: flex; flex-direction: column; gap: 24px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stack-box {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(11, 37, 85, 0.05);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 24px; border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 12px rgba(0,0,0,0.03);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transition: 0.2s;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stack-box:hover { border-color: var(--waypoint-cyan); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stack-box h4 { color: var(--waypoint-navy); font-size: 18px; margin-bottom: 8px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.stack-center {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>height: 400px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex; align-items: center; justify-content: center; position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.core-circle {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 220px; height: 220px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 4px solid var(--waypoint-cyan);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: flex; flex-direction: column; align-items: center; justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>z-index: 2;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 0 60px rgba(71, 196, 241, 0.3);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.connector-line {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>height: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(90deg, transparent, var(--waypoint-cyan), transparent);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>width: 100%; position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- FINANCIALS --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.financials { background: var(--white); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.comparison-wrapper {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--waypoint-mist);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: var(--radius-card);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(11, 37, 85, 0.05);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.comparison-grid {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: grid; grid-template-columns: 1fr 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 12px; overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid #e2e8f0; background: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.comp-col { padding: 40px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.comp-col.legacy { background: #f8fafc; border-right: 1px solid #e2e8f0; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.comp-col.waypoint { background: var(--white); position: relative; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.comp-col.waypoint::before {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>content: "Recommended";</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: absolute; top: 20px; right: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--waypoint-cyan); color: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>font-size: 10px; padding: 4px 8px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 4px; font-weight: 800; text-transform: uppercase;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.metric-val { font-weight: 700; color: var(--waypoint-navy); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.val-bad { color: #ef4444; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.val-good { color: var(--waypoint-teal); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- CTA --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.cta-section { padding: 100px 0; background: var(--white); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.cta-box {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: linear-gradient(135deg, var(--waypoint-navy) 0%, #1a3c7a 100%);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 24px; padding: 80px 40px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: white; text-align: center; position: relative; overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(255,255,255,0.1);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>.cta-watermark {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>right: -20px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>bottom: -40px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.05;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>transform: rotate(-10deg);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- FOOTER --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>footer {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>background: var(--waypoint-navy);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>color: var(--waypoint-ice);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>padding: 80px 0 40px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.footer-top {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>gap: 40px; margin-bottom: 60px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.footer h5 { margin-bottom: 24px; font-size: 16px; color: var(--white); }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.footer ul li { margin-bottom: 12px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.footer a { color: var(--waypoint-ice); opacity: 0.7; font-size: 14px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.footer a:hover { opacity: 1; color: var(--waypoint-cyan); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- SVG CLASSES --- */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.logo-main { height: 32px; width: auto; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.icon-pin { width: 40px; height: 40px; display: block; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>.icon-w-mark { width: 100%; height: auto; display: block; }</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* --- RESPONSIVE MEDIA QUERIES --- */</p>
-<p class="p2"><span class="Apple-converted-space">        </span></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* Tablet &amp; Small Laptop (1024px and below) */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 1024px) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.hero { padding-top: 140px; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.hero h1 { font-size: 48px; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.hero-content {<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>grid-template-columns: 1fr;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>text-align: center;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>gap: 60px;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.hero-text p { margin: 0 auto 40px; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.hero-btns { justify-content: center; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.trust-strip { margin-top: 40px; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.partner-logos { justify-content: center; }</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.feature-grid {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>grid-template-columns: repeat(2, 1fr);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.stack-diagram {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>grid-template-columns: 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>gap: 50px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.stack-col {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>flex-direction: row;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.stack-box {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>flex: 1;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>min-width: 250px;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>max-width: 400px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.stack-center {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>height: 300px;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.connector-line {</p>
-<p class="p1"><span class="Apple-converted-space">                </span>width: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>background: linear-gradient(180deg, transparent, var(--waypoint-cyan), transparent);</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.comparison-wrapper { padding: 40px; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">        </span>/* Mobile (768px and below) */</p>
-<p class="p1"><span class="Apple-converted-space">        </span>@media (max-width: 768px) {</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.navbar { height: auto; padding: 20px 0; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.nav-inner {<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>flex-direction: column;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>gap: 20px;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.nav-links {<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>/* For simple non-js mobile menu, we stack links or hide non-critical ones */</p>
-<p class="p1"><span class="Apple-converted-space">                </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>gap: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>display: none; /* Hidden by default on mobile for cleaner look in static file */</p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.hero { padding-top: 220px; padding-bottom: 80px; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.hero h1 { font-size: 36px; }</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.feature-grid { grid-template-columns: 1fr; }</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.comparison-grid { grid-template-columns: 1fr; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.comp-col.legacy { border-right: none; border-bottom: 1px solid #e2e8f0; }</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.footer-top {<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>grid-template-columns: 1fr;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>gap: 40px;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>text-align: center;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.footer-brand {<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>align-items: center;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>display: flex;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>flex-direction: column;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>}</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.cta-box { padding: 40px 20px; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.cta-box h2 { font-size: 32px; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.cta-box .btn { width: 100%; margin-bottom: 10px; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.cta-box div[style*="flex"] { flex-direction: column; gap: 10px; }</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>.stack-col { flex-direction: column; }</p>
-<p class="p1"><span class="Apple-converted-space">            </span>.stack-box { width: 100%; max-width: none; }</p>
-<p class="p1"><span class="Apple-converted-space">        </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- NAVIGATION --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="navbar"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container nav-inner"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;a href="#"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- FULL LOGO: PIN MARK + WORDMARK --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;svg class="logo-main" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;text x="35" y="28" font-family="'Inter', sans-serif" font-weight="800" font-size="24" fill="#0B2555" letter-spacing="-1"&gt;Waypoint&lt;/text&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Pin Mark Icon --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;circle cx="15" cy="15" r="5" fill="#47C4F1"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;path d="M15 20L15 32" stroke="#0B2555" stroke-width="3" stroke-linecap="round"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="nav-links"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#systems"&gt;Health Systems&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#employers"&gt;Employers&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#platform"&gt;Platform&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#investors"&gt;Investors&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="display: flex; gap: 16px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;a href="#contact" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px;"&gt;Partner Access&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- HERO SECTION --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="hero"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container hero-content"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="hero-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="badge badge-dark"&gt;Strategic Infrastructure&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1&gt;Architecting the &lt;br&gt;Care Economy&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;p&gt;Waypoint empowers health systems to bypass legacy payers and act as the insurer, provider, and navigator. Recover margins and control the journey.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hero-btns"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#systems" class="btn btn-primary"&gt;Health System Solutions&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#employers" class="btn btn-light"&gt;Employer Solutions&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="trust-strip"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Powering The Shift With&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="partner-logos"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-shapes" title="Fabric"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-heart-pulse" title="Cadence"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-file-invoice-dollar" title="Cedar"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-hospital-user" title="Commure"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="hero-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div style="display: flex; align-items: center; gap: 10px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- PIN MARK ICON --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg width="24" height="24" viewBox="0 0 40 40" fill="none"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                             </span>&lt;circle cx="20" cy="20" r="8" fill="#47C4F1"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                             </span>&lt;path d="M20 28L20 40" stroke="#0B2555" stroke-width="4" stroke-linecap="round"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 style="font-size: 18px; color: var(--waypoint-navy); margin:0;"&gt;Live Performance&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span style="font-size: 12px; color: var(--waypoint-slate);"&gt;Q4 2025 Projection&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="stat-label"&gt;Net Realization&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="stat-val"&gt;99.2%&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stat-change"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-arrow-trend-up"&gt;&lt;/i&gt; +23%</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="stat-label"&gt;Denial Write-offs&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="stat-val"&gt;0.02%&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stat-change"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-check"&gt;&lt;/i&gt; Zero Impact</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stat-row"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="stat-label"&gt;Admin Margin Cost&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="stat-val"&gt;$0&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stat-change"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-arrow-down"&gt;&lt;/i&gt; -15% YoY</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--waypoint-mist); text-align: center;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="font-size: 13px; color: var(--waypoint-slate);"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-lock" style="color: var(--waypoint-cyan); margin-right: 6px;"&gt;&lt;/i&gt;<span class="Apple-converted-space"> </span></p>
-<p class="p1"><span class="Apple-converted-space">                        </span>Data Verified by Ribbon Health Integrity</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- MARKET PROBLEM / SEGMENTS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="section-padding features" id="systems"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="tabs-header"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2&gt;The Extraction Economy Ends Here&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;p&gt;Traditional payers extract 15% of the healthcare dollar while denying claims and confusing patients.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">            </span></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="feature-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Card 1: Health Systems --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="feature-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="icon-wrapper"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-hospital"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3&gt;For Health Systems&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="margin-bottom: 20px; color: var(--waypoint-slate);"&gt;Move from price-taker to market maker. By eliminating the payer wedge, systems capture the spread and restore operating margins.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul class="metric-list" style="margin-bottom: 0;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li style="border: none; padding: 5px 0;"&gt;&lt;small&gt;&lt;i class="fa-solid fa-check text-cyan"&gt;&lt;/i&gt; Reduce Denial Write-offs to ~0%&lt;/small&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li style="border: none; padding: 5px 0;"&gt;&lt;small&gt;&lt;i class="fa-solid fa-check text-cyan"&gt;&lt;/i&gt; Lower Cost-to-Collect&lt;/small&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Card 2: Employers --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="feature-card" id="employers"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="icon-wrapper"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-building-user"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3&gt;For Employers&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="margin-bottom: 20px; color: var(--waypoint-slate);"&gt;Stop renting access to networks. Buy outcomes. Direct contracting reduces PMPM spend while improving employee access.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul class="metric-list" style="margin-bottom: 0;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li style="border: none; padding: 5px 0;"&gt;&lt;small&gt;&lt;i class="fa-solid fa-check text-cyan"&gt;&lt;/i&gt; 15% Reduction in Admin Fees&lt;/small&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li style="border: none; padding: 5px 0;"&gt;&lt;small&gt;&lt;i class="fa-solid fa-check text-cyan"&gt;&lt;/i&gt; Radical Price Transparency&lt;/small&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Card 3: Investors --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="feature-card" id="investors"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="icon-wrapper"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-chart-line"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3&gt;For Investors&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="margin-bottom: 20px; color: var(--waypoint-slate);"&gt;The $1.2T shift. Waypoint is the digital infrastructure enabling the massive migration to provider-sponsored plans.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul class="metric-list" style="margin-bottom: 0;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li style="border: none; padding: 5px 0;"&gt;&lt;small&gt;&lt;i class="fa-solid fa-check text-cyan"&gt;&lt;/i&gt; Digital Moat via Clinical Data&lt;/small&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li style="border: none; padding: 5px 0;"&gt;&lt;small&gt;&lt;i class="fa-solid fa-check text-cyan"&gt;&lt;/i&gt; High-Switching Cost Infrastructure&lt;/small&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- TECHNOLOGY STACK --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="section-padding stack-section" id="platform"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="text-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="badge"&gt;The Operating System&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2&gt;Orchestrating the Patient Journey&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="max-width: 600px; margin: 20px auto 0; color: var(--waypoint-slate);"&gt;We don't build point solutions. We integrate best-in-class technologies into a seamless chassis for care delivery.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="stack-diagram"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stack-col"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stack-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-door-open"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4&gt;Access Layer&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;Powered by &lt;strong&gt;Fabric&lt;/strong&gt;. 99% automated intake and async visits.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stack-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-shield-halved"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4&gt;Trust Layer&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;Powered by &lt;strong&gt;Ribbon&lt;/strong&gt;. Network integrity and provider truth.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stack-center"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="connector-line"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="core-circle"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;!-- PIN MARK ICON (LARGE) --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;svg width="60" height="60" viewBox="0 0 40 40" fill="none" style="margin-bottom: 10px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                             </span>&lt;circle cx="20" cy="20" r="8" fill="#47C4F1"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                             </span>&lt;path d="M20 28L20 40" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                             </span>&lt;path d="M10 10L14 20L20 8L26 20L30 10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span style="color: var(--white); font-weight: 800; letter-spacing: 1px;"&gt;WAYPOINT&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span style="color: var(--waypoint-cyan); font-size: 11px; margin-top: 5px; font-weight: 700; letter-spacing: 1px;"&gt;CORE ENGINE&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="stack-col"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stack-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-file-invoice-dollar"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4&gt;Finance Layer&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;Powered by &lt;strong&gt;Cedar&lt;/strong&gt;. Transparent, consolidated billing experience.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="stack-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fa-solid fa-heart-pulse"&gt;&lt;/i&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4&gt;Clinical Layer&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p&gt;Powered by &lt;strong&gt;Cadence&lt;/strong&gt;. Remote monitoring and home care.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- FINANCIALS --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="section-padding financials"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="comparison-wrapper"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="text-center" style="margin-bottom: 40px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2&gt;The Financial Logic&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p style="color: var(--waypoint-slate);"&gt;Why Health Systems are switching to Waypoint.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="comparison-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="comp-col legacy"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 style="margin-bottom: 24px; color: var(--waypoint-slate);"&gt;Legacy Payer Model&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;ul class="metric-list"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-label"&gt;Contract Rate Basis&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-val"&gt;250% Medicare&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-label"&gt;Denial Write-offs&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-val val-bad"&gt;-14.5%&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-label"&gt;Cost to Collect&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-val val-bad"&gt;-4.2%&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li style="border-top: 2px solid #cbd5e1; margin-top: 10px; padding-top: 20px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-label" style="color: var(--waypoint-navy); font-weight: 600;"&gt;Net Realization&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-val"&gt;~76% Gross&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                    </span></p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="comp-col waypoint"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h4 style="margin-bottom: 24px; color: var(--waypoint-cyan);"&gt;Waypoint Model&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;ul class="metric-list"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-label"&gt;Contract Rate Basis&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-val"&gt;140% Medicare&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-label"&gt;Denial Write-offs&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-val val-good"&gt;&amp;lt; 0.5%&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-label"&gt;Cost to Collect&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-val val-good"&gt;&amp;lt; 0.2%&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;li style="border-top: 2px solid var(--waypoint-cyan); margin-top: 10px; padding-top: 20px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-label" style="color: var(--waypoint-navy); font-weight: 600;"&gt;Net Realization&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="metric-val val-good"&gt;~99% Gross&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- CALL TO ACTION --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="cta-section" id="contact"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="cta-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2&gt;Join the "Client Zero" Pilot&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;p style="color: var(--waypoint-ice);"&gt;We are selecting 5 innovative health systems to validate the model in 2026. Secure your market exclusivity now.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="display: flex; gap: 20px; justify-content: center;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="mailto:partners@waypoint.com" class="btn btn-light"&gt;Schedule Briefing&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;a href="#" class="btn btn-primary"&gt;Download Whitepaper&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p2"><span class="Apple-converted-space">                </span></p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- "W MARK" WATERMARK --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="cta-watermark" style="width: 400px; height: 400px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;text x="50" y="80" font-family="'Inter', sans-serif" font-weight="800" font-size="100" fill="#FFFFFF" text-anchor="middle"&gt;W&lt;/text&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- FOOTER --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="footer-top"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="footer-brand"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                     </span>&lt;!-- FULL LOGO LIGHT --&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;svg class="logo-main" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 20px;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;text x="35" y="28" font-family="'Inter', sans-serif" font-weight="800" font-size="24" fill="#FFFFFF" letter-spacing="-1"&gt;Waypoint&lt;/text&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;circle cx="15" cy="15" r="5" fill="#47C4F1"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;path d="M15 20L15 32" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/svg&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p&gt;The operating system for the direct care economy. Empowering providers, protecting employers.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h5&gt;Solutions&lt;/h5&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;Health Systems&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;Employers&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;Brokers &amp; TPAs&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h5&gt;Company&lt;/h5&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;About Us&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;Careers&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;Investor Relations&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h5&gt;Contact&lt;/h5&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;Mercer Island, WA&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;partners@waypoint.com&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                        </span>&lt;li&gt;&lt;a href="#"&gt;LinkedIn&lt;/a&gt;&lt;/li&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/ul&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;div style="text-align: center; font-size: 13px; color: var(--waypoint-slate); opacity:0.6; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">                </span>&amp;copy; 2026 Waypoint Health. All rights reserved.</p>
-<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="#">
+                <!-- FULL LOGO: PIN MARK + WORDMARK -->
+                <svg class="logo-main" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <text x="35" y="28" font-family="'Inter', sans-serif" font-weight="800" font-size="24" fill="#0B2555" letter-spacing="-1">Waypoint</text>
+                    <!-- Pin Mark Icon -->
+                    <circle cx="15" cy="15" r="5" fill="#47C4F1"/>
+                    <path d="M15 20L15 32" stroke="#0B2555" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+            </a>
+            <div class="nav-links">
+                <a href="#systems">Health Systems</a>
+                <a href="#employers">Employers</a>
+                <a href="#platform">Platform</a>
+                <a href="#investors">Investors</a>
+            </div>
+            <div style="display: flex; gap: 16px;">
+                <a href="#contact" class="btn btn-primary" style="padding: 12px 24px; font-size: 14px;">Partner Access</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="badge badge-dark">Strategic Infrastructure</div>
+                <h1>Architecting the <br>Care Economy</h1>
+                <p>Waypoint empowers health systems to bypass legacy payers and act as the insurer, provider, and navigator. Recover margins and control the journey.</p>
+                <div class="hero-btns">
+                    <a href="#systems" class="btn btn-primary">Health System Solutions</a>
+                    <a href="#employers" class="btn btn-light">Employer Solutions</a>
+                </div>
+                <div class="trust-strip">
+                    <span>Powering The Shift With</span>
+                    <div class="partner-logos">
+                        <i class="fa-solid fa-shapes" title="Fabric"></i>
+                        <i class="fa-solid fa-heart-pulse" title="Cadence"></i>
+                        <i class="fa-solid fa-file-invoice-dollar" title="Cedar"></i>
+                        <i class="fa-solid fa-hospital-user" title="Commure"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-card">
+                <div style="margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <!-- PIN MARK ICON -->
+                        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+                             <circle cx="20" cy="20" r="8" fill="#47C4F1"/>
+                             <path d="M20 28L20 40" stroke="#0B2555" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                        <h4 style="font-size: 18px; color: var(--waypoint-navy); margin:0;">Live Performance</h4>
+                    </div>
+                    <span style="font-size: 12px; color: var(--waypoint-slate);">Q4 2025 Projection</span>
+                </div>
+                
+                <div class="stat-row">
+                    <div>
+                        <div class="stat-label">Net Realization</div>
+                        <div class="stat-val">99.2%</div>
+                    </div>
+                    <div class="stat-change">
+                        <i class="fa-solid fa-arrow-trend-up"></i> +23%
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <div>
+                        <div class="stat-label">Denial Write-offs</div>
+                        <div class="stat-val">0.02%</div>
+                    </div>
+                    <div class="stat-change">
+                        <i class="fa-solid fa-check"></i> Zero Impact
+                    </div>
+                </div>
+                
+                <div class="stat-row">
+                    <div>
+                        <div class="stat-label">Admin Margin Cost</div>
+                        <div class="stat-val">$0</div>
+                    </div>
+                    <div class="stat-change">
+                        <i class="fa-solid fa-arrow-down"></i> -15% YoY
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--waypoint-mist); text-align: center;">
+                    <p style="font-size: 13px; color: var(--waypoint-slate);">
+                        <i class="fa-solid fa-lock" style="color: var(--waypoint-cyan); margin-right: 6px;"></i> 
+                        Data Verified by Ribbon Health Integrity
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARKET PROBLEM / SEGMENTS -->
+    <section class="section-padding features" id="systems">
+        <div class="container">
+            <div class="tabs-header">
+                <h2>The Extraction Economy Ends Here</h2>
+                <p>Traditional payers extract 15% of the healthcare dollar while denying claims and confusing patients.</p>
+            </div>
+            
+            <div class="feature-grid">
+                <!-- Card 1: Health Systems -->
+                <div class="feature-card">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-hospital"></i>
+                    </div>
+                    <h3>For Health Systems</h3>
+                    <p style="margin-bottom: 20px; color: var(--waypoint-slate);">Move from price-taker to market maker. By eliminating the payer wedge, systems capture the spread and restore operating margins.</p>
+                    <ul class="metric-list" style="margin-bottom: 0;">
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> Reduce Denial Write-offs to ~0%</small></li>
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> Lower Cost-to-Collect</small></li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Employers -->
+                <div class="feature-card" id="employers">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-building-user"></i>
+                    </div>
+                    <h3>For Employers</h3>
+                    <p style="margin-bottom: 20px; color: var(--waypoint-slate);">Stop renting access to networks. Buy outcomes. Direct contracting reduces PMPM spend while improving employee access.</p>
+                    <ul class="metric-list" style="margin-bottom: 0;">
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> 15% Reduction in Admin Fees</small></li>
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> Radical Price Transparency</small></li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Investors -->
+                <div class="feature-card" id="investors">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3>For Investors</h3>
+                    <p style="margin-bottom: 20px; color: var(--waypoint-slate);">The $1.2T shift. Waypoint is the digital infrastructure enabling the massive migration to provider-sponsored plans.</p>
+                    <ul class="metric-list" style="margin-bottom: 0;">
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> Digital Moat via Clinical Data</small></li>
+                        <li style="border: none; padding: 5px 0;"><small><i class="fa-solid fa-check text-cyan"></i> High-Switching Cost Infrastructure</small></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNOLOGY STACK -->
+    <section class="section-padding stack-section" id="platform">
+        <div class="container">
+            <div class="text-center">
+                <span class="badge">The Operating System</span>
+                <h2>Orchestrating the Patient Journey</h2>
+                <p style="max-width: 600px; margin: 20px auto 0; color: var(--waypoint-slate);">We don't build point solutions. We integrate best-in-class technologies into a seamless chassis for care delivery.</p>
+            </div>
+
+            <div class="stack-diagram">
+                <div class="stack-col">
+                    <div class="stack-box">
+                        <i class="fa-solid fa-door-open"></i>
+                        <h4>Access Layer</h4>
+                        <p>Powered by <strong>Fabric</strong>. 99% automated intake and async visits.</p>
+                    </div>
+                    <div class="stack-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h4>Trust Layer</h4>
+                        <p>Powered by <strong>Ribbon</strong>. Network integrity and provider truth.</p>
+                    </div>
+                </div>
+
+                <div class="stack-center">
+                    <div class="connector-line"></div>
+                    <div class="core-circle">
+                        <!-- PIN MARK ICON (LARGE) -->
+                        <svg width="60" height="60" viewBox="0 0 40 40" fill="none" style="margin-bottom: 10px;">
+                             <circle cx="20" cy="20" r="8" fill="#47C4F1"/>
+                             <path d="M20 28L20 40" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                             <path d="M10 10L14 20L20 8L26 20L30 10" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span style="color: var(--white); font-weight: 800; letter-spacing: 1px;">WAYPOINT</span>
+                        <span style="color: var(--waypoint-cyan); font-size: 11px; margin-top: 5px; font-weight: 700; letter-spacing: 1px;">CORE ENGINE</span>
+                    </div>
+                </div>
+
+                <div class="stack-col">
+                    <div class="stack-box">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <h4>Finance Layer</h4>
+                        <p>Powered by <strong>Cedar</strong>. Transparent, consolidated billing experience.</p>
+                    </div>
+                    <div class="stack-box">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <h4>Clinical Layer</h4>
+                        <p>Powered by <strong>Cadence</strong>. Remote monitoring and home care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINANCIALS -->
+    <section class="section-padding financials">
+        <div class="container">
+            <div class="comparison-wrapper">
+                <div class="text-center" style="margin-bottom: 40px;">
+                    <h2>The Financial Logic</h2>
+                    <p style="color: var(--waypoint-slate);">Why Health Systems are switching to Waypoint.</p>
+                </div>
+                
+                <div class="comparison-grid">
+                    <div class="comp-col legacy">
+                        <h4 style="margin-bottom: 24px; color: var(--waypoint-slate);">Legacy Payer Model</h4>
+                        <ul class="metric-list">
+                            <li>
+                                <span class="metric-label">Contract Rate Basis</span>
+                                <span class="metric-val">250% Medicare</span>
+                            </li>
+                            <li>
+                                <span class="metric-label">Denial Write-offs</span>
+                                <span class="metric-val val-bad">-14.5%</span>
+                            </li>
+                            <li>
+                                <span class="metric-label">Cost to Collect</span>
+                                <span class="metric-val val-bad">-4.2%</span>
+                            </li>
+                            <li style="border-top: 2px solid #cbd5e1; margin-top: 10px; padding-top: 20px;">
+                                <span class="metric-label" style="color: var(--waypoint-navy); font-weight: 600;">Net Realization</span>
+                                <span class="metric-val">~76% Gross</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comp-col waypoint">
+                        <h4 style="margin-bottom: 24px; color: var(--waypoint-cyan);">Waypoint Model</h4>
+                        <ul class="metric-list">
+                            <li>
+                                <span class="metric-label">Contract Rate Basis</span>
+                                <span class="metric-val">140% Medicare</span>
+                            </li>
+                            <li>
+                                <span class="metric-label">Denial Write-offs</span>
+                                <span class="metric-val val-good">&lt; 0.5%</span>
+                            </li>
+                            <li>
+                                <span class="metric-label">Cost to Collect</span>
+                                <span class="metric-val val-good">&lt; 0.2%</span>
+                            </li>
+                            <li style="border-top: 2px solid var(--waypoint-cyan); margin-top: 10px; padding-top: 20px;">
+                                <span class="metric-label" style="color: var(--waypoint-navy); font-weight: 600;">Net Realization</span>
+                                <span class="metric-val val-good">~99% Gross</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Join the "Client Zero" Pilot</h2>
+                <p style="color: var(--waypoint-ice);">We are selecting 5 innovative health systems to validate the model in 2026. Secure your market exclusivity now.</p>
+                <div style="display: flex; gap: 20px; justify-content: center;">
+                    <a href="mailto:partners@waypoint.com" class="btn btn-light">Schedule Briefing</a>
+                    <a href="#" class="btn btn-primary">Download Whitepaper</a>
+                </div>
+                
+                <!-- "W MARK" WATERMARK -->
+                <div class="cta-watermark" style="width: 400px; height: 400px;">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <text x="50" y="80" font-family="'Inter', sans-serif" font-weight="800" font-size="100" fill="#FFFFFF" text-anchor="middle">W</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                     <!-- FULL LOGO LIGHT -->
+                    <svg class="logo-main" viewBox="0 0 160 40" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 20px;">
+                        <text x="35" y="28" font-family="'Inter', sans-serif" font-weight="800" font-size="24" fill="#FFFFFF" letter-spacing="-1">Waypoint</text>
+                        <circle cx="15" cy="15" r="5" fill="#47C4F1"/>
+                        <path d="M15 20L15 32" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <p>The operating system for the direct care economy. Empowering providers, protecting employers.</p>
+                </div>
+                <div>
+                    <h5>Solutions</h5>
+                    <ul>
+                        <li><a href="#">Health Systems</a></li>
+                        <li><a href="#">Employers</a></li>
+                        <li><a href="#">Brokers & TPAs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Investor Relations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Contact</h5>
+                    <ul>
+                        <li><a href="#">Mercer Island, WA</a></li>
+                        <li><a href="#">partners@waypoint.com</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="text-align: center; font-size: 13px; color: var(--waypoint-slate); opacity:0.6; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);">
+                &copy; 2026 Waypoint Health. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
 </body>
 </html>
